@@ -167,4 +167,4 @@ jobs:
           fi
           installer="release/Elepe_${VERSION}_x64-setup.exe"
           gh release create "$TAG" --draft --prerelease --verify-tag --title "Elepé $VERSION" --notes-file release/notes.md \
-            "$installer" "$installer.sig" release/latest.json
+            "$installer" "$installer.sig" release/latest.json release/latest-2.json

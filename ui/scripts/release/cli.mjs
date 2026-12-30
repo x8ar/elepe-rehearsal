@@ -6,6 +6,10 @@ import { join } from "node:path";
 
 import { assetName, checkTag, manifest, releaseNotes, verifySignature } from "./release.mjs";
 
+// The bridge: this version holds the next key and the next address, and is signed with the key of the copies before it.
+const BRIDGE_KEY =
+  "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDA4NjkyQzhGM0ZGNzRGNjAKUldSZ1QvYy9qeXhwQ0M2QWU4aE1IelpLbjF5ckF4RnNNWk9lU1ROYjN1Tzhra2g3cU5pcm5wemgK";
+
 const text = (path) => readFileSync(path, "utf8");
 
 function check(tag) {
@@ -21,15 +25,16 @@ function prepare(tag, folder, out) {
   if (found.length !== 1) throw new Error(`expected one installer in ${folder}, found ${found.length}`);
   const installer = join(folder, found[0]);
   const signature = text(`${installer}.sig`);
-  const { pubkey } = JSON.parse(text("src-tauri/tauri.conf.json")).plugins.updater;
-  verifySignature(readFileSync(installer), signature, pubkey, version);
+  verifySignature(readFileSync(installer), signature, BRIDGE_KEY, version);
 
   mkdirSync(out, { recursive: true });
   const published = join(out, assetName(version));
   copyFileSync(installer, published);
   copyFileSync(`${installer}.sig`, `${published}.sig`);
   const latest = manifest({ version, signature, repository, date: new Date() });
-  writeFileSync(join(out, "latest.json"), `${JSON.stringify(latest, null, 2)}\n`);
+  for (const name of ["latest.json", "latest-2.json"]) {
+    writeFileSync(join(out, name), `${JSON.stringify(latest, null, 2)}\n`);
+  }
   writeFileSync(join(out, "notes.md"), notes);
 }
 

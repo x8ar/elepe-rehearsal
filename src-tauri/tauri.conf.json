@@ -54,8 +54,8 @@
   },
   "plugins": {
     "updater": {
-      "endpoints": ["https://github.com/x8ar/elepe-rehearsal/releases/latest/download/latest.json"],
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDA4NjkyQzhGM0ZGNzRGNjAKUldSZ1QvYy9qeXhwQ0M2QWU4aE1IelpLbjF5ckF4RnNNWk9lU1ROYjN1Tzhra2g3cU5pcm5wemgK",
+      "endpoints": ["https://github.com/x8ar/elepe-rehearsal/releases/latest/download/latest-2.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE3NjVDRjY4NzgyOTAwNjQKUldSa0FDbDRhTTlsRnpTZDhuc3BhcUZ1YzYyenVNNG5GVGh2ekNURjNYNTFUMUcwQ2R4UWNqSGYK",
       "requireSignedVersion": true,
       "windows": { "installMode": "passive" }
     }
