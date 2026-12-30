@@ -1,0 +1,41 @@
+/* The pager row: a key, the position and a key, one row of keys tall (--px is
+   one art pixel in device pixels). */
+.pager-region {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: calc(2 * var(--px, 1px));
+  min-height: 0;
+}
+
+/* The row rests on the bottom of the region (a view that gives the region the height of its page),
+   so a short last page does not lift it, and at least a gap of air is between it and the content. */
+.pager {
+  display: flex;
+  margin-top: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(2 * var(--px, 1px));
+}
+
+.pager__status {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The stacked variant: the position on a line of its own, then one row of keys. */
+.pager--stacked {
+  display: block;
+}
+
+.pager--stacked .pager__status {
+  margin-bottom: calc(2 * var(--px, 1px));
+  text-align: left;
+}
+
+.pager__keys {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--px, 1px));
+}

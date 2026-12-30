@@ -1,0 +1,38 @@
+//! SQLite adapter for Elepé's persistence ports.
+//!
+//! The outer ring that owns every SQL statement: `elepe-core` and the UI never
+//! see a query.
+//!
+//! - [`Database`]: one connection behind a mutex, opened with the embedded
+//!   migrations applied. Calls run on the blocking thread pool.
+//! - [`SqliteShelf`]: the [`ShelfRepo`](elepe_core::ports::ShelfRepo)
+//!   implementation, the local copy of the user's saved albums.
+//!
+//! - [`SqlitePlayLog`]: the [`PlayLog`](elepe_core::ports::PlayLog)
+//!   implementation, the plays fetched from recently-played and the sync
+//!   cursor.
+//! - [`SqliteQuotaPauses`], the
+//!   [`QuotaPauseRepo`](elepe_core::ports::QuotaPauseRepo) implementation: the
+//!   quota pauses that outlive a restart.
+//! - [`SqliteListenLog`]: the [`ListenLog`](elepe_core::ports::ListenLog)
+//!   implementation, the album listens with their sides and the log of
+//!   albums heard in full.
+//!
+//! Removing an album from the shelf never touches the listening history.
+
+mod backup;
+mod db;
+mod listen_log;
+mod migrations;
+mod open;
+mod play_log;
+mod quota_pauses;
+mod shelf_repo;
+mod time;
+
+pub use db::{Database, StoreError};
+pub use listen_log::SqliteListenLog;
+pub use open::{OpenError, OpenFailure};
+pub use play_log::SqlitePlayLog;
+pub use quota_pauses::SqliteQuotaPauses;
+pub use shelf_repo::SqliteShelf;

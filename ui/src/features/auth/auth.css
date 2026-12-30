@@ -1,0 +1,135 @@
+/* The session pages in the panel over the platter: flat text in the four tones
+   (--px is one art pixel in device pixels). The measures are those of the approved screens. */
+
+/* As tall as the panel (--panel-h, from the view), 5 art px between blocks. Two classes: the panel gives its sections a
+   margin of their own. */
+.auth.auth {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--px, 1px));
+  height: calc(var(--panel-h) * var(--px, 1px));
+  margin: 0;
+}
+
+/* A step's heading at the left and "3 of 5" at the right, on one row. */
+.auth .auth__head {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.auth .auth__body {
+  overflow-wrap: anywhere;
+}
+
+/* The text to copy: a pressed-in slip, a row for each part, selectable by hand. */
+.auth .auth__copy {
+  padding: calc(2 * var(--px, 1px));
+  border: var(--px, 1px) solid var(--elepe-color-ink);
+  border-right-color: var(--elepe-color-sage);
+  border-bottom-color: var(--elepe-color-sage);
+  white-space: nowrap;
+  user-select: text;
+}
+
+.auth .auth__copy span {
+  display: block;
+}
+
+/* What went wrong while the page stays takes the place of its text on a dark band, so a changed text is noticed. */
+.auth .auth__alert {
+  padding: calc(2 * var(--px, 1px)) calc(3 * var(--px, 1px));
+  background: var(--elepe-color-ink);
+}
+
+.auth .auth__row {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--px, 1px));
+  margin: var(--px, 1px) 0;
+}
+
+/* What leaves at the left, what goes on at the right, 1 art px above the end of the panel. */
+.auth .auth__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  margin-bottom: var(--px, 1px);
+}
+
+.auth .auth__foot div {
+  display: flex;
+  gap: calc(4 * var(--px, 1px));
+}
+
+/* The drawing of a step: a dark band with a small page of Spotify and words beside what is lit. In one place on every
+   step, right above the bottom keys. */
+.auth .auth__sketch {
+  position: relative;
+  flex: none;
+  margin-top: auto;
+  height: calc(var(--sketch-h) * var(--px, 1px));
+  background: var(--elepe-color-ink);
+  overflow: hidden;
+}
+
+/* The bottom row follows the drawing, 5 art px under it like any block. */
+.auth .auth__sketch + .auth__foot {
+  margin-top: 0;
+}
+
+.auth .auth__sketch i {
+  position: absolute;
+  left: calc(var(--x) * var(--px, 1px));
+  top: calc(var(--y) * var(--px, 1px));
+  width: calc(var(--w) * var(--px, 1px));
+  height: calc(var(--h) * var(--px, 1px));
+}
+
+.auth .auth__sketch i[data-c="shade"] {
+  background: var(--elepe-color-shade);
+}
+
+.auth .auth__sketch i[data-c="sage"] {
+  background: var(--elepe-color-sage);
+}
+
+.auth .auth__sketch i[data-c="mist"] {
+  background: var(--elepe-color-mist);
+}
+
+.auth .auth__sketch i[data-c="ink"] {
+  background: var(--elepe-color-ink);
+}
+
+.auth .auth__words {
+  position: absolute;
+  left: calc(var(--x) * var(--px, 1px));
+  top: calc(var(--y) * var(--px, 1px));
+  white-space: nowrap;
+}
+
+.auth .auth__words[data-dim] {
+  color: var(--elepe-color-sage);
+}
+
+/* The box: light paper, the one place of the app the listener writes on. Two rows, always. */
+.auth .auth__box {
+  display: block;
+  flex: none;
+  width: calc(var(--box-w) * var(--px, 1px));
+  height: calc(2lh + 6 * var(--px, 1px));
+  margin: 0;
+  padding: calc(2 * var(--px, 1px));
+  border: var(--px, 1px) solid;
+  border-color: var(--elepe-color-ink) var(--elepe-color-sage) var(--elepe-color-sage) var(--elepe-color-ink);
+  border-radius: 0;
+  background: var(--elepe-color-mist);
+  color: var(--elepe-color-ink);
+  caret-color: var(--elepe-color-ink);
+  line-height: inherit;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  resize: none;
+}

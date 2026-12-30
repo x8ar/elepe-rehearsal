@@ -1,0 +1,178 @@
+/* The device art. Every layer is placed and sized from unitless custom
+   properties in art pixels (--x --y --w --h, written by SceneView from
+   design/art/layout.json) times --px, the whole number of device pixels one art
+   pixel covers. Sprites are drawn pixelated, never smoothed. The only colour
+   here is the plain centre label, in a palette token. */
+.scene {
+  position: relative;
+  width: calc(var(--art-w) * var(--px, 1px));
+  height: calc(var(--art-h) * var(--px, 1px));
+  overflow: hidden;
+  /* The record raised for a flip (R2-D8), in whole art pixels: the disc layers rise by --lift and the
+     shadow under them does not move. Written by SceneView with the squash. */
+  --lift: 0;
+}
+
+.scene__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.scene__layer {
+  position: absolute;
+  left: calc((var(--x) + var(--ox, 0)) * var(--px, 1px));
+  top: calc((var(--y) + var(--oy, 0)) * var(--px, 1px));
+  width: calc(var(--w) * var(--px, 1px));
+  height: calc(var(--h) * var(--px, 1px));
+  pointer-events: none;
+}
+
+/* One sheet is a row of frames; --frame picks one. */
+.scene__sprite {
+  background-repeat: no-repeat;
+  background-size: calc(var(--count) * var(--fw) * var(--px, 1px)) calc(var(--fh) * var(--px, 1px));
+  background-position: calc(var(--frame, 0) * var(--fw) * var(--px, 1px) * -1) 0;
+  image-rendering: pixelated;
+}
+
+/* The ink shadow draws the arm-shadow sheet as an alpha mask over a solid ink fill, at the
+   same size and position as the sprite's background, so frame k of the mask is frame k of the sheet. */
+.scene__ink {
+  background-color: var(--elepe-color-ink);
+  mask-repeat: no-repeat;
+  mask-size: calc(var(--count) * var(--fw) * var(--px, 1px)) calc(var(--fh) * var(--px, 1px));
+  mask-position: calc(var(--frame, 0) * var(--fw) * var(--px, 1px) * -1) 0;
+}
+
+/* The platter mat under a flipping record (R2-D8): the prototype paints the record's circle in `shade` under every
+   look of the flip, because the chassis' platter is `ink` and an `ink` body, shadow and edge would vanish on it. It
+   is the `flip` sheet's 100 % shadow frame (the record's own silhouette, label hole filled) as a mask over `shade`,
+   at the record's rect and seated, so its edge is the record's pixel circle and nothing of the strobe band is
+   covered. It shares the mask rule of the ink shadow and only changes the colour. */
+.scene__mat {
+  background-color: var(--elepe-color-shade);
+}
+
+/* The same mat is the platter while a trip's disc is away (R2-D2, R2-D3, Q2): the chassis' platter is `ink`, so the
+   `ink` disc and its `ink` shadow would vanish on it. It is drawn only then: at rest the empty platter stays `ink`. */
+.scene:not([data-squash]):not([data-trip-away]) .scene__mat {
+  display: none;
+}
+
+/* The record and what sits on it rise together by --lift while it flips: one whole number of art pixels for every
+   layer of the disc. */
+.scene__disc {
+  transform: translate(0, calc(var(--lift) * var(--px, 1px) * -1));
+}
+
+/* The strobe band is drawn above the record, which fits inside it. A raised record rises into the band, so
+   while it flips the disc is drawn above the strobe, as the prototype's is. Its shadow stays at the seat,
+   inside the band, and never falls on it; it shares the disc's level to stay above the spindle, and is under
+   the disc by document order. What is above the record (the arm and its parts) stays above them. */
+.scene[data-squash] .scene__disc,
+.scene[data-squash] .scene__flip-shadow {
+  z-index: 1;
+}
+
+.scene__over {
+  z-index: 2;
+}
+
+/* The centre label turns with the platter; it is vector, so any angle is crisp. Its layer only holds the clip
+   to the inside of the ring, so the clip never turns with the label.
+   While the record flips (R2-D8) it is also the one layer scaled at run time: its width is squashed by the
+   body's own factor, after the turn, so a label stopped at any step angle squashes about the record's
+   vertical axis, and it is moved to the middle of the squashed hole; it stays vector and crisp, clipped by
+   the hole of the label-ring frame that is drawn over it. */
+.scene__label .center-label {
+  transform: scaleX(var(--squash, 1)) rotate(var(--angle, 0deg));
+  translate: calc(var(--squash-shift, 0) * var(--px, 1px)) 0;
+}
+
+/* While the record is off the platter (none on it, or a trip's disc is away) its layers are not drawn: the trip
+   overlay draws the disc in flight. */
+.scene[data-away] .scene__disc {
+  display: none;
+}
+
+/* While the record is squashed (R2-D8) the squashed art stands in for the full-width art: the flip sheet's
+   body or edge, its sheen overlay and the squashed rings. At 100 %, raised, the real record, rings and sheen
+   are drawn as they are, lifted, so there is no rule for it. */
+.scene[data-squash="70"] .scene__flat,
+.scene[data-squash="35"] .scene__flat,
+.scene[data-squash="edge"] .scene__flat {
+  display: none;
+}
+
+/* The label and its ring squash with the record and are hidden only on the edge, where there is no face. */
+.scene[data-squash="edge"] .scene__no-edge {
+  display: none;
+}
+
+/* The squashed art is drawn only at its own width, and the shadow only during a flip. */
+.scene:not([data-squash]) .scene__flip-shadow {
+  display: none;
+}
+
+.scene:not([data-squash="70"]):not([data-squash="35"]):not([data-squash="edge"]) .scene__sqe {
+  display: none;
+}
+
+.scene:not([data-squash="70"]):not([data-squash="35"]) .scene__sqs {
+  display: none;
+}
+
+.scene:not([data-squash="70"]) .scene__sq70 {
+  display: none;
+}
+
+.scene:not([data-squash="35"]) .scene__sq35 {
+  display: none;
+}
+
+/* While a change of disc is under way the record that is leaving keeps its label (R4-7): it is drawn before the new
+   record's, which is the sibling that follows it and is hidden while the first shows. A flip draws only one. */
+.scene:not([data-outgoing]) .center-label--out {
+  display: none;
+}
+
+.scene[data-outgoing] .center-label--out + .center-label {
+  display: none;
+}
+
+/* While a side change is under way the side that is leaving keeps its rings; the new side's come after. */
+.scene[data-outgoing] .scene__rings-in {
+  display: none;
+}
+
+.scene:not([data-outgoing]) .scene__rings-out {
+  display: none;
+}
+
+/* The moving cover of a trip is drawn by the trip overlay and the bay's own is hidden meanwhile, so the two never
+   draw the same cover twice (5.69k); the bay shows its cover again from the first tick after the overlay lets go. */
+.scene[data-trip-cover] .scene__bay {
+  visibility: hidden;
+}
+
+/* R5-9: the bay's cover has the crate cover's border, 1 art px `ink` inside its box (`box-sizing: border-box`, as
+   `.sleeve-button`), so the picture sits 1 px in on each side and the bay's place and size do not change. */
+.scene__cover {
+  display: block;
+  box-sizing: border-box;
+  border: var(--px, 1px) solid var(--elepe-color-ink);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.center-label {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.center-label__plain {
+  fill: var(--elepe-color-shade);
+}

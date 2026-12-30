@@ -1,0 +1,76 @@
+[package]
+name = "elepe"
+description = "Elepé desktop shell: composition root wiring adapters to the domain core."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[example]]
+name = "side"
+# Its argument parsing and probe verdict are unit tested.
+test = true
+
+[lib]
+name = "elepe_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+elepe-core = { path = "../crates/elepe-core" }
+elepe-spotify = { path = "../crates/elepe-spotify" }
+elepe-store = { path = "../crates/elepe-store" }
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2.5.5"
+# Pinned: what Elepé relies on was read in this version's source. No `zip`,
+# because Elepé's file is never one; `rustls-tls` is its default TLS.
+tauri-plugin-updater = { version = "=2.14.1", default-features = false, features = ["rustls-tls"] }
+async-trait.workspace = true
+thiserror.workspace = true
+tokio = { version = "1.53.2", features = ["macros", "rt", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1.44"
+# No `env-filter`, so nothing outside the code can change what the log holds,
+# and no `tracing-log`, so lines of libraries that use `log` never come in.
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["registry", "std"] }
+ts-rs = "12.0.1"
+url = "2.5.8"
+
+[target.'cfg(windows)'.dependencies]
+# The box of a failed start when it cannot have links. Without its default
+# features it is Windows' own `MessageBoxW`, which asks for no manifest.
+rfd = { version = "0.18.0", default-features = false }
+# The box with links: the safe call to Windows' task dialog. Pinned, because it
+# is before 0.1.
+winsafe = { version = "=0.0.29", features = ["comctl"] }
+# The local data folder, as Tauri finds it, for the folder link of that box.
+dirs = "7"
+# Only for the version of Windows in the first line of the log.
+windows-version = "0.1.7"
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
+tempfile = "3.27.0"
+# Only for the made-up signature files of the check of the signed version, and
+# to read the public key and signature of the release key.
+base64 = "0.22.1"
+# Only for the throwaway keys and signatures of the update tests.
+minisign = "0.11.0"
+# The check the updater plugin makes, for the committed public signature of the
+# release key.
+minisign-verify = "0.3.2"
+elepe-core = { path = "../crates/elepe-core", features = ["fakes"] }
+# Only for the database of an older schema in the log test.
+rusqlite = "0.40.2"
+tokio = { version = "1.53.2", features = ["macros", "rt", "test-util"] }
+tracing-subscriber = "0.3.23"
+wiremock = "0.6.5"
+
+[lints]
+workspace = true

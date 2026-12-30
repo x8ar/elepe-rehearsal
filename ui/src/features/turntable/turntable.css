@@ -1,0 +1,413 @@
+/* The turntable's text is in the display and its buttons sit in the strip under
+   the platter, all in the four tones. The section itself has no box: it is a
+   zero-size anchor at the stage's corner, so the display and the strip are
+   placed on the stage by layout.json. */
+.turntable {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.turntable__title {
+  top: calc(var(--title-y) * var(--px, 1px));
+  color: var(--elepe-color-mist);
+}
+
+/* The strip is one row of keys, a key tall (K, a line plus its border and
+   padding): the transport keys are icons, "Flip" is a word. */
+.turntable__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(2 * var(--px, 1px));
+}
+
+/* The keys of the strip are one family, mist on shade, the icon keys' own tone (iconKey.css): a word
+   key ("Flip") is not a sage key among them (G3 F22). */
+.turntable__actions .pixel-button {
+  background: var(--elepe-color-shade);
+  color: var(--elepe-color-mist);
+}
+
+/* The Drop/Lift key (G3 D1): the idle or pressed frame of the `keys` sheet, 2 frames of 34 x 28 art px, picked by
+   --frame. Drawn as a plain span, with no frame change, when there is nothing to drop or lift. */
+.drop-lift {
+  --frame: 0;
+  background-color: transparent;
+  background-image: url("../../assets/sprites/keys.png");
+  background-repeat: no-repeat;
+  background-size: calc(68 * var(--px, 1px)) calc(28 * var(--px, 1px));
+  background-position: calc(var(--frame) * -34 * var(--px, 1px)) 0;
+  image-rendering: pixelated;
+}
+
+/* The button fills the placed box of its focus ring; the drawn-only span is the placed box itself. */
+button.drop-lift {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The plate glass beside the Drop/Lift key (R2-D4): the CRT lines (crt.css, z 0), the `plate-frame`
+   glints (1) and the counter (2) over the chassis' own plate face. A decorative, static layer. The
+   glass is the rect less the outline: 1 art px at the top and left, 2 at the bottom and right. */
+.plate {
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.plate__frame {
+  z-index: 1;
+}
+
+/* The counter is 5 art px tall, one font pixel to an art px, in the plate font (a font built from the
+   plate glyphs), falling back to the pixel face if it cannot load. Glass rows 4 to 8, so 5 art px from
+   the top of the plate. Across, the text starts at the glass column `--text-x` (set by `PlateGlass`
+   from `plateLayout`: right-aligned in a box as wide as the side's worst case, the box centred in the
+   glass), and the glass starts 1 art px in from the plate's left edge. The glyphs and the font have
+   their own spacing. */
+.plate__text {
+  position: absolute;
+  top: calc(5 * var(--px, 1px));
+  left: calc((1 + var(--text-x, 0)) * var(--px, 1px));
+  z-index: 2;
+  font-family: "Plate Digits", "Geist Pixel", "Unifont", monospace;
+  font-size: calc(5 * var(--px, 1px));
+  line-height: calc(5 * var(--px, 1px));
+  color: var(--elepe-color-mist);
+  white-space: nowrap;
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+/* The fader's wrapper has no box of its own: it is only where `inert` goes while the sleeve is out. */
+.turntable__fader {
+  display: contents;
+}
+
+/* The two rows of the display, a line tall each: what it is, then what is going on. */
+.display__row {
+  position: absolute;
+  left: calc(var(--row-x) * var(--px, 1px));
+  width: calc(var(--row-w) * var(--px, 1px));
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--px, 1px));
+  min-width: 0;
+}
+
+/* Row 2 sits at the layout's `line` area (displayPlacement()), row 1 at `title`. It is one tone, mist,
+   as the first row is: the heading and the text in it do not differ (G3 F24). */
+.turntable__line {
+  top: calc(var(--line-y) * var(--px, 1px));
+  color: var(--elepe-color-mist);
+}
+
+.display__row .fit-line {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* The heading in row 2 holds the row alone (the clock is on the plate): it may shrink below its
+   text (the line inside it then moves or ends in an ellipsis), so the row never grows past its box. */
+.display__row h2 {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* A time in a track list keeps its own width. */
+.turntable__time {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The back of the sleeve is rows of known heights (sleeveBackLayout.ts): the
+   side keys (a letter each, two rows at most, reserved), the track heading, a
+   page of tracks and a bottom region of a line and a key. A track is an entry:
+   a line, one pixel of air above and a rule under it. */
+.turntable__choose {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--px, 1px));
+}
+
+/* The side keys flow in rows, a disc's keys together, 4 art px between discs. */
+.turntable__choose--sides {
+  flex: 1 1 0;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: calc(2 * var(--px, 1px)) calc(4 * var(--px, 1px));
+  min-width: 0;
+}
+
+/* Every side key is the same whole number of art pixels wide (--side-key, from the widest letter),
+   the letter centred in it, so the keys and the groups of keys are equal. */
+.turntable__side {
+  box-sizing: border-box;
+  width: calc(var(--side-key) * var(--px, 1px));
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.pager--inline {
+  align-items: flex-start;
+}
+
+.turntable__disc,
+.turntable__keys {
+  display: flex;
+  gap: calc(2 * var(--px, 1px));
+}
+
+.sleeve-back__sides {
+  min-height: calc(var(--sides-height) * var(--px, 1px));
+  margin-bottom: calc(2 * var(--px, 1px));
+}
+
+.turntable__tracks button {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--px, 1px));
+  width: 100%;
+  padding: var(--px, 1px) 0 0;
+  border: 0;
+  border-bottom: var(--px, 1px) solid var(--elepe-color-ink);
+  background: none;
+  color: var(--elepe-color-mist);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* A previewed side is read, not pressed: a row like a track key, with no key under it. */
+.turntable__tracks .turntable__track {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--px, 1px));
+  padding: var(--px, 1px) 0 0;
+  border-bottom: var(--px, 1px) solid var(--elepe-color-ink);
+  color: var(--elepe-color-mist);
+}
+
+.turntable__tracks .fit-line {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* The side on the platter and the cued track are marked by more than colour. */
+.turntable__tracks button[aria-current="true"] {
+  text-decoration: underline;
+}
+
+/* The question takes the room of the pager row: a line, a gap and a key. */
+.turntable__confirm .turntable__keys {
+  margin-top: calc(2 * var(--px, 1px));
+}
+
+/* The progress bar is the strip under the two rows, 4 art px (displayRows(), set as
+   --progress-height on the display: 2 where two accessible lines leave only that), in the palette:
+   the track in the dark tone and the fill in the light one, square, with no
+   browser look and no accent colour. WebKit and Gecko name the parts apart, and
+   a selector list with one name the browser does not know is dropped whole, so
+   each part has its own rule. */
+.turntable progress {
+  position: absolute;
+  left: calc(var(--row-x) * var(--px, 1px));
+  top: calc(var(--progress-y) * var(--px, 1px));
+  display: block;
+  width: calc(var(--row-w) * var(--px, 1px));
+  height: calc(var(--progress-height, 4) * var(--px, 1px));
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--elepe-color-ink);
+}
+
+.turntable progress::-webkit-progress-bar {
+  border: 0;
+  border-radius: 0;
+  background: var(--elepe-color-ink);
+}
+
+.turntable progress::-webkit-progress-value {
+  border: 0;
+  border-radius: 0;
+  background: var(--elepe-color-mist);
+}
+
+.turntable progress::-moz-progress-bar {
+  border: 0;
+  border-radius: 0;
+  background: var(--elepe-color-mist);
+}
+
+/* The sleeve in the bay: a transparent button over the cover the scene draws. */
+.sleeve-bay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* The back of the sleeve, pulled out over the platter and the bay. */
+.sleeve-back {
+  z-index: 2;
+}
+
+/* It is a paper card (G3 P4, variant C): mist, ink text, a 1 px ink border and a
+   2 px hard ink shadow to the right and below (the card ends 2 art px above the
+   panel rect's bottom for it), and a 3 px band of the label colours across the top. */
+.panel.sleeve-back {
+  /* One column: the bottom region (the pager and Close, or the question) rests on the bottom of the card
+     whatever the list above holds, so it does not move from page to page (G3 F18). */
+  display: flex;
+  flex-direction: column;
+  padding: calc(6 * var(--px, 1px)) calc(3 * var(--px, 1px)) calc(3 * var(--px, 1px));
+  border: var(--px, 1px) solid var(--elepe-color-ink);
+  background: var(--elepe-color-mist);
+  color: var(--elepe-color-ink);
+  box-shadow: calc(2 * var(--px, 1px)) calc(2 * var(--px, 1px)) 0 0 var(--elepe-color-ink);
+}
+
+/* Settings ends where the card does on the right, so the 2 px shadow would show beside it. */
+.turntable[data-settings] .panel.sleeve-back {
+  box-shadow: none;
+}
+
+/* On the card the keys are the card's own: ink on mist with the shade edge, the side in use in the sage
+   tone, a key that cannot be pressed flat in shade (the dark panels' sage keys sat on it like stickers). */
+.panel.sleeve-back .pixel-button {
+  background: var(--elepe-color-mist);
+  color: var(--elepe-color-ink);
+}
+
+.panel.sleeve-back .pixel-button[aria-current="true"] {
+  background: var(--elepe-color-sage);
+}
+
+.panel.sleeve-back .pixel-button:disabled,
+.panel.sleeve-back .pixel-button[aria-disabled="true"] {
+  border-color: var(--elepe-color-shade);
+  background: var(--elepe-color-mist);
+  color: var(--elepe-color-shade);
+}
+
+/* The Close key alone (the runout, no tracks to page) rests at the bottom too. */
+.sleeve-back > .turntable__keys {
+  margin-top: auto;
+}
+
+.sleeve-back__band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  height: calc(3 * var(--px, 1px));
+}
+
+.sleeve-back__band i {
+  flex: 1;
+}
+
+/* The header is the label disc and two rows of text, as tall as the disc (the
+   rows of the accessible face are a pixel or two taller and spill into the air). */
+.sleeve-back__header {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--px, 1px));
+  height: calc(28 * var(--px, 1px));
+  margin-bottom: calc(2 * var(--px, 1px));
+}
+
+.sleeve-back__disc {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(28 * var(--px, 1px));
+  height: calc(28 * var(--px, 1px));
+  border: var(--px, 1px) solid var(--elepe-color-ink);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.sleeve-back__heading {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sleeve-back__artist {
+  color: var(--elepe-color-shade);
+}
+
+.sleeve-back .turntable__time {
+  color: var(--elepe-color-shade);
+}
+
+.sleeve-back .turntable__tracks button {
+  color: var(--elepe-color-ink);
+}
+
+.sleeve-back .turntable__tracks button:hover {
+  background: var(--elepe-color-sage);
+}
+
+.sleeve-back .turntable__tracks .turntable__track {
+  color: var(--elepe-color-ink);
+}
+
+/* The bottom region keeps the height it is reserved (--bottom-height, 2L + 2G + K),
+   whether it shows the pager or the question, so asking never moves the list. */
+.sleeve-back .pager--stacked {
+  min-height: calc(var(--bottom-height) * var(--px, 1px));
+}
+
+.sleeve-back .turntable__confirm {
+  min-height: calc(var(--bottom-height) * var(--px, 1px));
+  margin-top: auto;
+}
+
+/* While the sleeve moves, the dialog is mounted but not drawn, and takes no
+   pointer: the moving box is what is seen. It stays reachable by keyboard and
+   by assistive technology, so Escape and Close act from the first step. */
+.sleeve-back[data-moving="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The sleeve in motion, between the bay and the back: the cover, then a bare
+   back, in a box of whole art pixels. It is a picture that takes the pointer: a
+   click on it closes the sleeve or reverses the motion (G3 F5). */
+.sleeve-flap {
+  z-index: 2;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--px, 1px) solid var(--elepe-color-ink);
+  background: var(--elepe-color-shade);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.sleeve-flap[data-face="back"] {
+  border-color: var(--elepe-color-ink) var(--elepe-color-sage) var(--elepe-color-sage)
+    var(--elepe-color-ink);
+}
+
+.sleeve-flap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

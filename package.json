@@ -1,0 +1,18 @@
+{
+  "name": "elepe",
+  "private": true,
+  "description": "Elepé: album-at-a-time listening for Spotify, pressed like vinyl.",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "clean": "cargo clean",
+    "tokens": "pnpm -C ui tokens",
+    "notices": "pnpm -C ui notices",
+    "lint": "pnpm -C ui lint",
+    "test": "pnpm -C ui test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.1"
+  },
+  "packageManager": "pnpm@12.10.1"
+}

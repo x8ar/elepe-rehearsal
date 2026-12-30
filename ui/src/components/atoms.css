@@ -1,0 +1,123 @@
+/* The atoms, in art pixels (--px is one art pixel in device pixels) and the
+   four palette tones only. A box is placed by --x --y --w --h (unitless art
+   pixels from design/art/layout.json, see placed.ts). */
+.placed {
+  position: absolute;
+  left: calc(var(--x) * var(--px, 1px));
+  top: calc(var(--y) * var(--px, 1px));
+  width: calc(var(--w) * var(--px, 1px));
+  height: calc(var(--h) * var(--px, 1px));
+}
+
+/* The raised bevel of the `bevel` sheet, frame 0, drawn with flat borders: one
+   ink outline, a mist highlight and a shade edge, a sage face. CSS cannot crop
+   one frame out of the three-frame strip for border-image, and flat borders are
+   exact at whole pixels. */
+.pixel-button {
+  margin: 0;
+  /* A key that holds a word is at least a whole number of art pixels wide (PixelButton sets --key-w). */
+  min-width: calc(var(--key-w, 0) * var(--px, 1px));
+  padding: var(--px, 1px) calc(2 * var(--px, 1px));
+  border: var(--px, 1px) solid;
+  border-color: var(--elepe-color-mist) var(--elepe-color-shade) var(--elepe-color-shade)
+    var(--elepe-color-mist);
+  border-radius: 0;
+  background: var(--elepe-color-sage);
+  box-shadow: 0 0 0 var(--px, 1px) var(--elepe-color-ink);
+  color: var(--elepe-color-ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Pressed: the light moves to the other edges. */
+.pixel-button:active:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--elepe-color-shade) var(--elepe-color-mist) var(--elepe-color-mist)
+    var(--elepe-color-shade);
+}
+
+/* Hover (G3 F26): the face goes dark, mist text on ink, a face no other state uses (idle is sage or the
+   strip's shade, in use is mist, off is shade) and the press, which keeps the face, is another thing
+   again. Every family of keys (the strip's, the card's) is overridden by it. A key that is off shows none. */
+.pixel-button:hover:not(:disabled):not([aria-disabled="true"]):not(:active) {
+  background: var(--elepe-color-ink);
+  color: var(--elepe-color-mist);
+}
+
+.pixel-button[aria-current="true"] {
+  background: var(--elepe-color-mist);
+}
+
+.pixel-button:disabled,
+.pixel-button[aria-disabled="true"] {
+  background: var(--elepe-color-shade);
+  color: var(--elepe-color-mist);
+  cursor: default;
+}
+
+/* The sunk panel, frame 1: a shade face with an ink edge. */
+.panel {
+  box-sizing: border-box;
+  padding: calc(3 * var(--px, 1px));
+  border: var(--px, 1px) solid;
+  border-color: var(--elepe-color-ink) var(--elepe-color-sage) var(--elepe-color-sage)
+    var(--elepe-color-ink);
+  border-radius: 0;
+  background: var(--elepe-color-shade);
+  color: var(--elepe-color-mist);
+  overflow: hidden;
+}
+
+/* The shelf panel (the crate, the open sleeve, the history and the gate, R3-7) is the one panel over the chassis rather
+   than over the deck's own bezel: its right and bottom edges are `mist`, as in the reference, because the default `sage`
+   edge would vanish on the chassis. */
+.device__panel {
+  border-color: var(--elepe-color-ink) var(--elepe-color-mist) var(--elepe-color-mist) var(--elepe-color-ink);
+}
+
+/* The display glass, the first layer of the display: the `display` rect clipped to
+   the glass, 1 art px in from the top and left and 2 from the bottom and right
+   (mockup 06), so the chassis' own bezel (the ink outline and the lit lip) shows
+   round it and everything in the display, the CRT included, stops at the glass.
+   Its layers, back to front: the glass, the CRT (crt.css, z-index 0), the frame
+   glints (1) and the text (2). */
+.display {
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--elepe-color-shade);
+  color: var(--elepe-color-mist);
+  clip-path: inset(
+    var(--px, 1px) calc(2 * var(--px, 1px)) calc(2 * var(--px, 1px)) var(--px, 1px)
+  );
+}
+
+/* The glints of the glass, above the CRT and below the text. */
+.display__frame {
+  z-index: 1;
+}
+
+/* The text: its rows are placed on the display from the layout's areas
+   (turntable.css), so the body has no padding of its own. */
+.display__body {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Two art pixels of focus, mist then ink, round the control inside. */
+.focus-ring {
+  display: block;
+}
+
+.focus-ring :focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.focus-ring:has(:focus-visible) {
+  box-shadow:
+    0 0 0 var(--px, 1px) var(--elepe-color-mist),
+    0 0 0 calc(2 * var(--px, 1px)) var(--elepe-color-ink);
+}

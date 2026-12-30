@@ -1,0 +1,161 @@
+/* The top bar sits on the chassis's own bar strip (the topBar rectangle of
+   layout.json, placed by .placed) and draws no fill of its own, so there is one
+   bar, not two. It is in art pixels (--px is one art pixel in CSS pixels, set from the
+   window width) and in the four palette tones only. The buttons are the approved
+   titlebar sprites. Sizes come from design/art/layout.json: the bar is 15 art px
+   tall, each button is 9 x 9 with 4 art px between them. */
+.top-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--px, 1px));
+  padding: 0 calc(3 * var(--px, 1px));
+  /* Above the scene, which is later in the page and paints over it otherwise. */
+  z-index: 1;
+  color: var(--elepe-color-mist);
+}
+
+/* Clicks on the wordmark fall through to the bar, which is the drag region. */
+.top-bar__wordmark {
+  margin-right: auto;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Each button is one 9 x 9 frame of the titlebar sheet (frames: minimize 0 and 1,
+   close 2 and 3, pin 4, 5 and 6, settings 7 and 8; idle, pressed, and the pin
+   solid when on; update 9 and 10, news 11 and 12). --frame picks it; the sheet is
+   drawn pixelated. */
+.top-bar__button {
+  --frame: 0;
+  display: block;
+  width: calc(9 * var(--px, 1px));
+  height: calc(9 * var(--px, 1px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("../../assets/sprites/titlebar.png");
+  background-repeat: no-repeat;
+  background-size: calc(117 * var(--px, 1px)) calc(9 * var(--px, 1px));
+  background-position: calc(var(--frame) * -9 * var(--px, 1px)) 0;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.top-bar__button--minimize {
+  --frame: 0;
+}
+
+.top-bar__button--close {
+  --frame: 2;
+}
+
+.top-bar__button--pin {
+  --frame: 4;
+}
+
+.top-bar__button--settings {
+  --frame: 7;
+}
+
+.top-bar__button--update {
+  --frame: 9;
+}
+
+.top-bar__button--news {
+  --frame: 11;
+}
+
+/* Held down: the inverted frame. */
+.top-bar__button--minimize:active {
+  --frame: 1;
+}
+
+.top-bar__button--close:active {
+  --frame: 3;
+}
+
+.top-bar__button--pin:active {
+  --frame: 5;
+}
+
+.top-bar__button--settings:active {
+  --frame: 8;
+}
+
+.top-bar__button--update:active {
+  --frame: 10;
+}
+
+.top-bar__button--news:active {
+  --frame: 12;
+}
+
+/* On or open: the pin turns solid, the gear and the two light keys inverted. */
+.top-bar__button--pin[aria-pressed="true"] {
+  --frame: 6;
+}
+
+.top-bar__button--settings[aria-expanded="true"] {
+  --frame: 8;
+}
+
+.top-bar__button--update[aria-expanded="true"] {
+  --frame: 10;
+}
+
+.top-bar__button--news[aria-expanded="true"] {
+  --frame: 12;
+}
+
+/* The word beside the update key, drawn in dots with capitals of 7. A dot is two of the wordmark's (whose capitals are 19),
+   so the word is smaller at every scale and each dot is a whole number of device pixels: 1 art px at 2x and 4x. Its
+   capitals are centred on the keys. It blinks twice, slowly, in its first 4 seconds; updateKey.ts takes it away after 8. */
+.top-bar__word {
+  --dot: calc(var(--text-cap, 19px) / 9.5);
+  --word-top: round(down, 7.5 * var(--px, 1px) - 3.5 * var(--dot), 1px);
+  align-self: flex-start;
+  margin-top: var(--word-top);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  animation: top-bar-word 2s step-end 2;
+}
+
+.top-bar__word svg {
+  display: block;
+  width: calc(var(--w) * var(--dot));
+  height: calc(9 * var(--dot));
+  fill: var(--elepe-color-mist);
+}
+
+/* The accessible face with capitals of the same height: its cap ratio is 0.668. */
+:root[data-font="accessible"] .top-bar__word {
+  align-self: center;
+  margin-top: 0;
+  font-size: calc(7 * var(--dot) / 0.668);
+}
+
+@keyframes top-bar-word {
+  0% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar__word {
+    animation: none;
+  }
+}
+
+/* The base ring is dark; on the ink bar it must be mist to be seen. */
+.top-bar :focus-visible {
+  outline: var(--px, 1px) solid var(--elepe-color-mist);
+  outline-offset: var(--px, 1px);
+}

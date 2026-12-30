@@ -1,0 +1,47 @@
+/* The listening history in the panel over the platter, in the four tones. It is
+   paged, never scrolled: a page holds whole entries (`HistoryView`). One entry
+   is one row, its time on the right and never shrunk. */
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--px, 1px));
+  /* The panel less the Back key and its gap (--panel-h, from the view), the same on every page: the
+     pager row rests at the bottom of it, so it does not move from page to page. */
+  height: calc(var(--panel-h) * var(--px, 1px));
+}
+
+/* The key above the heading, with a gap of air under it. */
+.history__back {
+  margin-bottom: calc(2 * var(--px, 1px));
+}
+
+/* "Try again" sits in a column, alone and over the lists, which would stretch it: it takes the width of its words. */
+.history__action {
+  align-self: flex-start;
+}
+
+.history__item {
+  display: flex;
+  align-items: center;
+  gap: 0 calc(2 * var(--px, 1px));
+  padding: var(--px, 1px) 0 0;
+  border-bottom: var(--px, 1px) solid var(--elepe-color-ink);
+}
+
+/* The title and artists take the room the time leaves, and never grow the row. */
+.history__item .fit-line {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* One width for every time on a page (--when, in art pixels, from the advance table), set
+   against the right edge, so the times line up and the titles keep the rest of the row. */
+.history__when {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--when, 0) * var(--px, 1px));
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}

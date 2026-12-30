@@ -1,0 +1,52 @@
+schema: spec-driven
+
+context: |
+  Product: Elepé - personal retro/minimalist desktop app on Spotify (Premium) that treats listening like vinyl.
+  Core: album-at-a-time playback with sides A/B, immutable generated "pressings" (history graveyard, Last.fm mood vinyls).
+  Also: local listening history + Spotify Extended Streaming History import, synced lyrics (LRCLIB), true shuffle.
+  Tech stack: Tauri v2 + Rust (hexagonal core crate `elepe-core`) + TypeScript UI; SQLite via rusqlite.
+  Architecture: Hexagonal (ports and adapters).
+  Testing: cargo test (proptest) + Vitest. Style: rustfmt, clippy pedantic, ESLint. Published on GitHub as a portfolio piece.
+
+strict_tdd: true
+
+projects: []  # no project roots discovered (empty repo)
+
+testing:
+  detected: 2026-10-07
+  status: configured
+  test_runner: "cargo test --workspace && pnpm -C ui test"
+  layers:
+    unit: "cargo test (elepe-core), vitest"
+    integration: "cargo test (adapter crates, from slice 2)"
+    e2e: null  # tauri-driver smoke tests arrive in slice 5
+  property_testing: proptest
+  coverage: null
+  linter: "cargo clippy --workspace --all-targets -- -D warnings; pnpm -C ui lint"
+  type_checker: "pnpm -C ui typecheck"
+  formatter: "cargo fmt --all --check"
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Respect hexagonal architecture; keep domain free of Spotify/Last.fm/LRCLIB/UI dependencies
+    - Document architecture decisions with rationale
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    guidelines:
+      - Follow the established patterns: functional core, ports in elepe-core, container-presentational UI
+      - Commit by work unit (tests with code); conventional commits
+    tdd: true
+    test_command: "cargo test --workspace && pnpm -C ui test"
+  verify:
+    test_command: "cargo test --workspace && pnpm -C ui test"
+    build_command: "pnpm -C ui build && cargo build --workspace"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

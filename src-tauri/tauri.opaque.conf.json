@@ -1,0 +1,20 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Elepé",
+        "width": 200,
+        "height": 300,
+        "resizable": false,
+        "decorations": false,
+        "transparent": false,
+        "backgroundColor": "#1c211d",
+        "shadow": false,
+        "visible": false,
+        "alwaysOnTop": false
+      }
+    ]
+  }
+}

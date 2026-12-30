@@ -1,0 +1,38 @@
+{
+  "$description": "Single source of art geometry, in art pixels at 1x. Read by the sheet generators, the mockup script and (from 5b-4) the UI scene. Validated by ui/scripts/art/layout.mjs. Base size and positions settle at gate G1 (round 1 applied: bay 90, smaller keys, text areas with at least 3 px of air).",
+  "size": { "width": 200, "height": 300 },
+  "palette": ["ink", "shade", "sage", "mist"],
+  "layers": {
+    "chassis": { "x": 0, "y": 0, "w": 200, "h": 300 },
+    "topBar": { "x": 1, "y": 1, "w": 198, "h": 15 },
+    "display": { "x": 10, "y": 20, "w": 180, "h": 40 },
+    "platter": { "x": 10, "y": 64, "w": 137, "h": 137 },
+    "record": { "x": 16, "y": 70, "w": 125, "h": 125 },
+    "label": { "x": 59, "y": 113, "w": 39, "h": 39 },
+    "armBase": { "x": 148, "y": 63, "w": 42, "h": 42 },
+    "cueLever": { "x": 179, "y": 90, "w": 11, "h": 16 },
+    "targetLight": { "x": 178, "y": 178, "w": 8, "h": 12 },
+    "volume": { "x": 10, "y": 238, "w": 86, "h": 15 },
+    "volumeSlot": { "x": 19, "y": 244, "w": 63, "h": 3 },
+    "keyStartStop": { "x": 10, "y": 256, "w": 34, "h": 28 },
+    "speedPlate": { "x": 49, "y": 262, "w": 46, "h": 16 },
+    "bay": { "x": 100, "y": 205, "w": 90, "h": 90 },
+    "sleeveBack": { "x": 10, "y": 64, "w": 180, "h": 170 },
+    "shelf": { "x": 10, "y": 64, "w": 180, "h": 231 },
+    "settings": { "x": 10, "y": 20, "w": 180, "h": 275 }
+  },
+  "anchors": {
+    "spindle": { "x": 78, "y": 132 },
+    "armPivot": { "x": 169, "y": 84 }
+  },
+  "text": {
+    "wordmark": { "x": 4, "y": 4, "w": 40, "h": 9 },
+    "settings": { "x": 148, "y": 4, "w": 9, "h": 9 },
+    "pin": { "x": 161, "y": 4, "w": 9, "h": 9 },
+    "minimize": { "x": 174, "y": 4, "w": 9, "h": 9 },
+    "close": { "x": 187, "y": 4, "w": 9, "h": 9 },
+    "title": { "x": 15, "y": 24, "w": 171, "h": 10 },
+    "line": { "x": 15, "y": 38, "w": 171, "h": 9 },
+    "progress": { "x": 15, "y": 51, "w": 171, "h": 4 }
+  }
+}

@@ -1,0 +1,11 @@
+name: CI
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  nothing:
+    name: Nothing to check here
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The real checks run in x8ar/elepe."
