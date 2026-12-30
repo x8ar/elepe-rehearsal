@@ -4,6 +4,10 @@ What each version of Elepé brings, written for the people who listen with it.
 
 Version numbers follow the [roadmap](docs/roadmap.md): `X.Y.0` starts one of its versions, and the last number goes up with every release after that.
 
+## 1.4.0 (2026-12-29)
+
+- The first version signed with the new key.
+
 ## 1.3.0 (2026-12-29)
 
 - The bridge to another signing key.
