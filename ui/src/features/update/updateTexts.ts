@@ -70,6 +70,7 @@ export const PROBLEMS: Record<UpdateProblem, string> = {
  * not here offers no news.
  */
 export const NEWS: Readonly<Record<string, readonly string[]>> = {
+  "1.2.0": ["This is the rehearsal. The update worked."],
   "1.1.0": [
     "Set up Spotify inside Elepé, step by step.",
     "Your shelf opens with far fewer requests to Spotify.",

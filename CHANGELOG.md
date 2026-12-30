@@ -4,6 +4,10 @@ What each version of Elepé brings, written for the people who listen with it.
 
 Version numbers follow the [roadmap](docs/roadmap.md): `X.Y.0` starts one of its versions, and the last number goes up with every release after that.
 
+## 1.2.0 (2026-12-29)
+
+- A second version, to rehearse an update.
+
 ## 1.1.0 (2026-12-29)
 
 ### Set up Spotify inside Elepé

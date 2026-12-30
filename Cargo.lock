@@ -1023,7 +1023,7 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "elepe"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1056,7 +1056,7 @@ dependencies = [
 
 [[package]]
 name = "elepe-core"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "async-trait",
  "futures",
@@ -1067,7 +1067,7 @@ dependencies = [
 
 [[package]]
 name = "elepe-spotify"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -1092,7 +1092,7 @@ dependencies = [
 
 [[package]]
 name = "elepe-store"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "async-trait",
  "elepe-core",
